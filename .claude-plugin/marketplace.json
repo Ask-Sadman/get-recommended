@@ -1,0 +1,17 @@
+{
+  "name": "ask-sadman",
+  "owner": {
+    "name": "Ask Sadman",
+    "url": "https://asksadman.com"
+  },
+  "metadata": {
+    "description": "Claude Code skills and agents by Ask Sadman"
+  },
+  "plugins": [
+    {
+      "name": "get-recommended",
+      "description": "Find out what Google and AI assistants can read on your site, and fix what gets in the way.",
+      "source": "./"
+    }
+  ]
+}

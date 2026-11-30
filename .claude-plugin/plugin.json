@@ -1,0 +1,13 @@
+{
+  "name": "get-recommended",
+  "version": "1.0.0",
+  "description": "Find out what Google and AI assistants can read on your site, and fix what gets in the way. 10 skills and 10 agents, with proof for every finding.",
+  "author": {
+    "name": "Ask Sadman",
+    "url": "https://asksadman.com"
+  },
+  "homepage": "https://asksadman.com",
+  "repository": "https://github.com/Ask-Sadman/get-recommended",
+  "license": "MIT",
+  "keywords": ["seo", "ai-search", "ai-overviews", "ai-mode", "chatgpt", "perplexity", "local-seo", "small-business"]
+}
