@@ -178,7 +178,7 @@ claude plugin uninstall get-recommended@ask-sadman
 
 ## Credits and license
 
-The code uses the [MIT license](LICENSE). The Ask Sadman name, characters and pictures are not included in it. [CREDITS.md](CREDITS.md) lists the projects that helped.
+The code uses the [MIT license](LICENSE). The Ask Sadman name, characters and pictures are [not included in it](BRAND.md). [CREDITS.md](CREDITS.md) lists the projects that helped.
 
 <p align="center">
   Made by <a href="https://asksadman.com"><strong>Ask Sadman</strong></a><br>
