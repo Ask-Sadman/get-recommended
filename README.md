@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://asksadman.com">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-      <img src="assets/banner-light.png" alt="Get Recommended by Ask Sadman. See what Google and AI can read on your site. Then fix what gets in the way." width="100%">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/header-still.png">
+      <img src="assets/header.webp" alt="Get Recommended by Ask Sadman. In a short animation, striped curtains open on a plain city made of websites. A cat brings a magnifying glass, and the city turns to color. Sadman waves as the title lands. See what Google and AI can read on your site. Then fix what gets in the way." width="100%">
     </picture>
   </a>
 </p>
@@ -76,10 +76,9 @@ claude plugin install get-recommended@ask-sadman
 
 ## How it works
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/how-dark.png">
-  <img src="assets/how-light.png" alt="1. Read: a script reads your public pages and never changes your site. 2. Check: scripts measure what they can, and agents judge the rest. 3. Prove it: every finding needs evidence. 4. Fix: you say yes to each change, and nothing is published for you." width="100%">
-</picture>
+<p align="center">
+  <img src="assets/how-it-works.png" alt="1. Read: a script reads your public pages and never changes your site. 2. Check: scripts measure what they can, and agents judge the rest. 3. Prove it: every finding needs evidence. 4. Fix: you say yes to each change, and nothing is published for you." width="100%">
+</p>
 
 ## What you can ask for
 
@@ -96,7 +95,7 @@ claude plugin install get-recommended@ask-sadman
 | `/get-recommended:local` | A check of your local business details, reviews and listings |
 | `/get-recommended:structured-data` | Structured data that uses only facts shown on your page |
 
-You can also ask in your own words, such as "Why doesn't ChatGPT mention my business?" The `fix` skill is the exception. Only you can start it, with its command.
+You can also ask in your own words, such as "Why doesn't ChatGPT mention my business?" For changes to your site, use `/get-recommended:fix`. It tells Claude to show you each change and wait for your yes. Keep Claude's permission prompts on too.
 
 ## The agents
 

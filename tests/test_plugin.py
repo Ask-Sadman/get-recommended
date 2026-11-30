@@ -94,8 +94,42 @@ class Skills(unittest.TestCase):
         for path in in_folder("skills", ".md"):
             self.assertNotIn("allowed-tools", header(path))
 
-    def test_only_a_person_can_start_the_skill_that_changes_files(self):
-        self.assertEqual(header(os.path.join(ROOT, "skills", "fix", "SKILL.md"))["disable-model-invocation"], "true")
+    def test_claude_can_load_the_approval_rules_when_someone_asks_for_a_fix(self):
+        # When Claude could not load this skill, a real run edited files without its rules.
+        for path in in_folder("skills", "SKILL.md"):
+            self.assertNotIn("disable-model-invocation", header(path), path)
+        details = header(os.path.join(ROOT, "skills", "fix", "SKILL.md"))["description"]
+        for words in ("Use before editing", "in any words", "asks for a yes"):
+            self.assertIn(words, details)
+        rules = " ".join(read(os.path.join(ROOT, "references", "house-rules.md")).split())
+        self.assertIn("Never edit a site's files unless the `fix` skill is loaded", rules)
+
+    def test_docs_do_not_claim_that_only_a_person_can_start_fix(self):
+        for name in ("README.md", "SECURITY.md"):
+            text = read(os.path.join(ROOT, name))
+            self.assertNotIn("Only you can start it", text)
+            self.assertNotIn("skill is the exception", text)
+        self.assertIn("does not load the skill, its rules do not apply", read(os.path.join(ROOT, "SECURITY.md")))
+
+    def test_fix_keeps_the_approval_rules_that_real_runs_needed(self):
+        text = " ".join(read(os.path.join(ROOT, "skills", "fix", "SKILL.md")).split())
+        for rule in ("Show only one change that is waiting for a yes",
+                     "A yes counts only for the one change in your last message",
+                     "says yes to everything or tells you to stop asking, make only that one change",
+                     "Do not show or offer a change to a file with unsaved work",
+                     "Do not ask \"Make this change?\" because you cannot make it",
+                     "After the yes and before you edit, check every file in the change again",
+                     "Do not offer to go ahead while it is on hold",
+                     "Putting a fix on hold always cancels its yes",
+                     "Never open or edit keys",
+                     "Do not commit, push, deploy or publish"):
+            with self.subTest(rule=rule):
+                self.assertIn(rule, text)
+
+    def test_shared_rules_ban_links_and_bot_promises_from_memory(self):
+        text = " ".join(read(os.path.join(ROOT, "references", "house-rules.md")).split())
+        self.assertIn("Never give a link from memory", text)
+        self.assertIn("robots.txt is a request", text)
 
     def test_everything_mentioned_exists(self):
         skills = {os.path.basename(os.path.dirname(p)) for p in in_folder("skills", "SKILL.md")}
@@ -105,7 +139,7 @@ class Skills(unittest.TestCase):
             text = read(path)
             with self.subTest(file=os.path.relpath(path, ROOT)):
                 self.assertLessEqual(set(re.findall(r"/get-recommended:([a-z-]+)", text)), skills)
-                self.assertLessEqual(set(re.findall(r"`get-recommended:([a-z-]+)`", text)), agents)
+                self.assertLessEqual(set(re.findall(r"`get-recommended:([a-z-]+)`", text)), agents | skills)
                 self.assertLessEqual(set(re.findall(r"get_recommended\.py\"? ([a-z][a-z-]+)", text)), commands)
                 for place in re.findall(r"\$\{CLAUDE_PLUGIN_ROOT\}/([\w./-]+\w)", text):
                     self.assertTrue(os.path.exists(os.path.join(ROOT, place)), place)
@@ -114,6 +148,17 @@ class Skills(unittest.TestCase):
     def test_the_folder_name_is_used_only_where_claude_fills_it_in(self):
         for path in in_folder("references", ".md") + in_folder("agents", ".md"):
             self.assertNotIn("CLAUDE_PLUGIN_ROOT", read(path), path)
+
+
+class Pictures(unittest.TestCase):
+    def test_pictures_are_light_only_and_every_one_is_used(self):
+        text = read(os.path.join(ROOT, "README.md"))
+        self.assertNotIn("prefers-color-scheme", text)
+        self.assertIn("prefers-reduced-motion", text)
+        names = set(os.listdir(os.path.join(ROOT, "assets")))
+        self.assertEqual([name for name in names if "dark" in name or "night" in name], [])
+        # social.png is uploaded in the repo settings, so the README does not use it.
+        self.assertEqual(set(re.findall(r"assets/([\w.-]+)", text)), names - {"social.png"})
 
 
 class Safety(unittest.TestCase):

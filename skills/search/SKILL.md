@@ -76,4 +76,4 @@ The script leaves out findings without enough proof. This includes quotes that a
 2. List up to 5 fixes in order. If agents found the same problem, list it once and say which agents found it. For each, link to its proof and say whether a script measured it or Claude judged it.
 3. Say which checks did not run or could not open something (see "What Claude says it checked" in the report), how many pages were read, how many links were not opened and how many findings were left out.
 4. Link to `report.html` and `report.md`.
-5. Offer the next step: `/get-recommended:fix` to make changes, or `/get-recommended:answers` to record what AI tools say now.
+5. Do not edit the site during this check. Offer the next step: `/get-recommended:fix` to make changes. If the person asks for changes in their own words, load that skill first. You can also offer `/get-recommended:answers` to record what AI tools say now.

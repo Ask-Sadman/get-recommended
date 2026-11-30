@@ -7,7 +7,7 @@
 | Scripts | Read public web pages, read the files you give them and write new results. They use only Python's built-in tools. They cannot run commands, delete files or send changes to a website. |
 | 6 site agents | Read files with `Read`, `Grep` and `Glob`. Their instructions limit them to the saved `pages` folder. They have no web, command or editing tools. |
 | 4 web agents | Use `WebSearch` and `WebFetch`. They have no file, command or editing tools. |
-| `/get-recommended:fix` | Change files on your computer, and only after you approve each change. Only you can start it. It does not publish anything. |
+| `/get-recommended:fix` | Tells Claude to ask before each change to a file on your computer, and not to publish anything. Claude can load it when you ask for fixes. Loading it does not approve any change. |
 
 Claude follows the skill instructions, and your Claude Code permission settings still apply. No skill approves its own tools. Please keep Claude's permission prompts on.
 
@@ -36,6 +36,7 @@ Keys are read from an environment variable or a file in `~/.get-recommended`. On
 
 ## Known limits
 
+- The approval steps in the `fix` skill are instructions to Claude, not a lock. If Claude edits your site and does not load the skill, its rules do not apply. Keep Claude's permission prompts on, keep a backup, and use `/get-recommended:fix` when you want changes.
 - A website can include words meant to trick an AI. The agents are told not to follow them, and their tools are limited. This lowers the risk but cannot remove it. Check findings before you act on them.
 - The script checks quotes only against what it saved from each page. This includes the title, description, words, phone links and structured data. Long pages are saved only in part. It does not check quotes from other websites, and a finding can have no quote.
 - A finding by Claude can be marked "Fix first" only if at least one quote of 8 or more letters or numbers is on a saved page. Letters in some languages without spaces count twice.
